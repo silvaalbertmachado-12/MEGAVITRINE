@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaVitrine | Carlos Silva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .gradient-bg { background: linear-gradient(135deg, #1e3a8a 0%, #4338ca 100%); }
+        .product-card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+        .hero-svg { width: 100%; max-width: 500px; height: auto; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900">
+
+    <nav class="gradient-bg text-white p-4 shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tighter italic">MEGAVITRINE <span class="text-yellow-400 text-sm block md:inline">BY CARLOS SILVA</span></h1>
+            <button onclick="checkAdminAccess()" class="bg-white/10 hover:bg-white/20 border border-white/30 px-4 py-2 rounded-full transition text-sm">
+                <i class="fas fa-user-shield mr-2"></i>Painel Admin
+            </button>
+        </div>
+    </nav>
+
+    <header class="bg-white py-12 border-b overflow-hidden">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-10">
+            
+            <div class="text-center md:text-left md:w-1/2">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 leading-tight">Sua Loja Completa de <span class="text-indigo-600">Produtos Digitais</span></h2>
+                <p class="text-lg text-gray-600 mt-6">Encontre e-books, eletrônicos, moda pet, ferramentas e acessórios automotivos em um só lugar. Curadoria exclusiva das melhores lojas do mundo.</p>
+                <div class="mt-8 flex flex-wrap justify-center md:justify-start gap-4">
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Amazon</span>
+                    <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Shopee</span>
+                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Hotmart</span>
+                    <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Kiwify</span>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 flex justify-center">
+                <svg class="hero-svg" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="250" cy="350" rx="200" ry="30" fill="#e2e8f0"/>
+                    <rect x="100" y="250" width="300" height="80" rx="20" fill="#4338ca"/>
+                    <circle cx="180" cy="180" r="25" fill="#ffdbac"/>
+                    <rect x="160" y="205" width="40" height="60" rx="10" fill="#1e40af"/>
+                    <circle cx="320" cy="185" r="25" fill="#f1c27d"/>
+                    <rect x="300" y="210" width="40" height="60" rx="10" fill="#db2777"/>
+                    <circle cx="220" cy="230" r="15" fill="#ffdbac"/>
+                    <circle cx="280" cy="235" r="15" fill="#f1c27d"/>
+                    <rect x="210" y="190" width="80" height="50" rx="5" fill="#333" transform="rotate(-10 250 215)"/>
+                    <rect x="215" y="195" width="70" height="40" rx="2" fill="#fff" opacity="0.8" transform="rotate(-10 250 215)"/>
+                    <rect x="380" y="300" width="50" height="40" fill="#b45309"/>
+                    <path d="M380 310 H430 M405 300 V340" stroke="#92400e" stroke-width="2"/>
+                    <text x="250" y="385" font-family="Arial" font-size="14" font-weight="bold" fill="#4338ca" text-anchor="middle">Família MegaVitrine: Tecnologia no seu Lar</text>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <div class="sticky top-[72px] bg-gray-50/95 backdrop-blur shadow-sm z-40 py-4">
+        <div class="container mx-auto px-4 flex overflow-x-auto gap-2 no-scrollbar pb-2">
+            <button onclick="filterProducts('Todos')" class="whitespace-nowrap bg-indigo-600 text-white px-6 py-2 rounded-full text-sm font-bold shadow-md">Todos</button>
+            <button onclick="filterProducts('Eletrônicos')" class="whitespace-nowrap bg-white border px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-100">Eletrônicos</button>
+            <button onclick="filterProducts('Moda')" class="whitespace-nowrap bg-white border px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-100">Moda</button>
+            <button onclick="filterProducts('Pet')" class="whitespace-nowrap bg-white border px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-100">Pets</button>
+            <button onclick="filterProducts('E-books')" class="whitespace-nowrap bg-white border px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-100">E-books</button>
+            <button onclick="filterProducts('Ferramentas')" class="whitespace-nowrap bg-white border px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-100">Ferramentas</button>
+        </div>
+    </div>
+
+    <main class="container mx-auto p-6 min-h-screen">
+        <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
+            </div>
+    </main>
+
+    <div id="adminModal" class="fixed inset-0 bg-slate-900/90 hidden z-[100] overflow-y-auto p-4 backdrop-blur-sm">
+        <div class="bg-white max-w-2xl mx-auto rounded-2xl shadow-2xl p-6 mt-4 mb-10">
+            <div class="flex justify-between items-center border-b pb-4 mb-6">
+                <h3 class="text-2xl font-black text-indigo-900">Gerenciador de Estoque</h3>
+                <button onclick="closeAdmin()" class="bg-gray-100 hover:bg-red-100 text-gray-500 hover:text-red-600 p-2 rounded-full transition">&times;</button>
+            </div>
+
+            <form id="productForm" class="space-y-4">
+                <input type="hidden" id="editIndex">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs font-bold uppercase text-gray-500">Nome do Produto</label>
+                        <input type="text" id="prodNome" class="w-full border-2 border-gray-100 p-3 rounded-xl focus:border-indigo-500 outline-none" required>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-gray-500">Categoria</label>
+                        <select id="prodCat" class="w-full border-2 border-gray-100 p-3 rounded-xl focus:border-indigo-500 outline-none">
+                            <option value="Eletrônicos">Eletrônicos</option>
+                            <option value="Moda">Moda</option>
+                            <option value="Automotivo">Automotivo</option>
+                            <option value="Pet">Produtos Pet</option>
+                            <option value="E-books">E-books</option>
+                            <option value="Ferramentas">Ferramentas</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase text-gray-500">Link de Afiliado</label>
+                    <input type="url" id="prodLink" placeholder="https://shopee.com.br/..." class="w-full border-2 border-gray-100 p-3 rounded-xl" required>
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase text-gray-500">URL da Imagem (do Google ou Pinterest)</label>
+                    <input type="url" id="prodImg" placeholder="https://..." class="w-full border-2 border-gray-100 p-3 rounded-xl" required>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs font-bold uppercase text-gray-500">Preço Visível</label>
+                        <input type="text" id="prodPreco" placeholder="R$ 00,00" class="w-full border-2 border-gray-100 p-3 rounded-xl">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" id="btnSave" class="w-full bg-indigo-600 text-white font-black py-4 rounded-xl shadow-lg hover:bg-indigo-700 transition uppercase tracking-wider">Salvar Produto</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="mt-10 border-t pt-6">
+                <h4 class="font-bold mb-4">Produtos Atuais</h4>
+                <div id="adminTableBody" class="space-y-3">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="fixed inset-0 bg-indigo-900/95 hidden z-[110] flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-sm text-center">
+            <div class="bg-indigo-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-fingerprint text-4xl text-indigo-600"></i>
+            </div>
+            <h3 class="text-2xl font-black text-gray-800 mb-2">Acesso Restrito</h3>
+            <p class="text-gray-500 mb-6 text-sm">Digite a chave administrativa para gerenciar sua vitrine.</p>
+            <input type="password" id="adminPassInput" class="w-full border-2 border-indigo-50 p-4 rounded-2xl mb-4 text-center text-2xl tracking-widest outline-none focus:border-indigo-500" placeholder="••••••••">
+            <div class="flex gap-3">
+                <button onclick="closeLogin()" class="flex-1 py-4 text-gray-400 font-bold hover:text-gray-600">Sair</button>
+                <button onclick="submitLogin()" class="flex-1 bg-indigo-600 text-white py-4 rounded-2xl font-black shadow-lg">ENTRAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let adminPass = "celina12$"; 
+        let products = JSON.parse(localStorage.getItem('megaVitrine_prods')) || [];
+
+        function checkAdminAccess() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('adminPassInput').focus();
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('adminPassInput').value = '';
+        }
+
+        function submitLogin() {
+            if (document.getElementById('adminPassInput').value === adminPass) {
+                closeLogin();
+                document.getElementById('adminModal').classList.remove('hidden');
+                renderAdminTable();
+            } else {
+                alert("Senha inválida!");
+                document.getElementById('adminPassInput').value = '';
+            }
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminModal').classList.add('hidden');
+            document.getElementById('productForm').reset();
+            document.getElementById('editIndex').value = "";
+            document.getElementById('btnSave').innerText = "Salvar Produto";
+        }
+
+        document.getElementById('productForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const index = document.getElementById('editIndex').value;
+            const newProd = {
+                nome: document.getElementById('prodNome').value,
+                cat: document.getElementById('prodCat').value,
+                link: document.getElementById('prodLink').value,
+                img: document.getElementById('prodImg').value,
+                preco: document.getElementById('prodPreco').value
+            };
+            if (index === "") products.push(newProd);
+            else products[index] = newProd;
+            localStorage.setItem('megaVitrine_prods', JSON.stringify(products));
+            renderProducts();
+            renderAdminTable();
+            closeAdmin();
+        });
+
+        function renderProducts(filter = 'Todos') {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            const filtered = filter === 'Todos' ? products : products.filter(p => p.cat === filter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center text-gray-400 py-20 font-medium italic">Sua vitrine está vazia. Acesse o Admin para cadastrar links!</div>';
+                return;
+            }
+
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl product-card border border-gray-100 overflow-hidden flex flex-col h-full">
+                        <div class="relative pt-[100%]">
+                            <img src="${p.img}" class="absolute inset-0 w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/400?text=Produto'">
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <span class="text-[10px] font-black text-indigo-500 uppercase tracking-tighter">${p.cat}</span>
+                            <h4 class="text-sm font-bold text-gray-700 mt-1 line-clamp-2 h-10">${p.nome}</h4>
+                            <div class="mt-4">
+                                <p class="text-lg font-black text-green-600">${p.preco || 'Confira o Preço'}</p>
+                                <a href="${p.link}" target="_blank" class="block w-full text-center bg-gray-900 hover:bg-indigo-600 text-white text-xs font-black py-3 rounded-xl mt-3 transition uppercase tracking-widest">Acessar Link</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderAdminTable() {
+            const container = document.getElementById('adminTableBody');
+            container.innerHTML = '';
+            products.forEach((p, index) => {
+                container.innerHTML += `
+                    <div class="flex items-center justify-between bg-gray-50 p-4 rounded-xl border border-gray-200">
+                        <div class="flex items-center gap-3">
+                            <img src="${p.img}" class="w-10 h-10 rounded shadow-sm object-cover">
+                            <div>
+                                <p class="text-sm font-bold truncate w-40">${p.nome}</p>
+                                <p class="text-[10px] text-gray-400 font-bold uppercase">${p.cat}</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="editProduct(${index})" class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-edit"></i></button>
+                            <button onclick="deleteProduct(${index})" class="p-2 text-red-500 hover:bg-red-50 rounded-lg"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function deleteProduct(index) {
+            if(confirm("Excluir produto?")) {
+                products.splice(index, 1);
+                localStorage.setItem('megaVitrine_prods', JSON.stringify(products));
+                renderProducts();
+                renderAdminTable();
+            }
+        }
+
+        function editProduct(index) {
+            const p = products[index];
+            document.getElementById('prodNome').value = p.nome;
+            document.getElementById('prodCat').value = p.cat;
+            document.getElementById('prodLink').value = p.link;
+            document.getElementById('prodImg').value = p.img;
+            document.getElementById('prodPreco').value = p.preco;
+            document.getElementById('editIndex').value = index;
+            document.getElementById('btnSave').innerText = "Atualizar Cadastro";
+            window.scrollTo(0,0);
+        }
+
+        function filterProducts(cat) {
+            renderProducts(cat);
+            document.querySelectorAll('button').forEach(b => b.classList.remove('bg-indigo-600', 'text-white'));
+            event.target.classList.add('bg-indigo-600', 'text-white');
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
